@@ -1,0 +1,25 @@
+name = "ai-diary-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Workers AI（無料枠: 1日1万Neuronsまで）
+[ai]
+binding = "AI"
+
+# 1人1日の回数を数えるためのKV（`npx wrangler kv namespace create QUOTA` で作ったIDを入れる）
+[[kv_namespaces]]
+binding = "QUOTA"
+id = "fa811fbe428f41f79ebbde7d2ef2a347"
+
+[vars]
+FIREBASE_PROJECT_ID = "ai-diary-a514d"
+# フロントのURL（カンマ区切りで複数可）
+ALLOWED_ORIGINS = "http://localhost:5173,https://ai-diary-a514d.web.app,https://ai-diary-nako358.web.app"
+# 1人1日あたりの無料枠の回数
+DAILY_LIMIT = "20"
+# 使うモデル（Cloudflare / Google のドキュメントで最新の名前を確認して入れる）
+WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+GEMINI_MODEL = "ここにGeminiのモデル名を入れる"
+
+# GeminiのAPIキーは vars に書かず、シークレットとして登録する:
+#   npx wrangler secret put GEMINI_API_KEY

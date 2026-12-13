@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "ai-diary-a514d": {
+      "hosting": {
+        "main": [
+          "ai-diary-nako358"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

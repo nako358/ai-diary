@@ -1,0 +1,18 @@
+{
+  "hosting": [
+    {
+      "target": "main",
+      "public": "dist",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [{ "source": "**", "destination": "/index.html" }]
+    },
+    {
+      "target": "old",
+      "public": "redirect",
+      "redirects": [{ "source": "**", "destination": "https://ai-diary-nako358.web.app", "type": 301 }]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
